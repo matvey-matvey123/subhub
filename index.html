@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubHub — поддомены yeavpn.localhost.cc</title>
+  <meta name="description" content="Заявка на бесплатный поддомен в зоне yeavpn.localhost.cc: выберите имя, тип DNS-записи A, AAAA, CNAME или TXT и укажите значение." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f8cff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">S</span>
+        <span>SubHub</span>
+      </a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#request">Заявка</a>
+        <a href="#mine">Мои заявки</a>
+        <a href="#how">Как это работает</a>
+        <a href="admin.html">Админ-панель</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge-pill"><span class="dot"></span> Зона <span class="hero-domain" data-domain>yeavpn.localhost.cc</span></span>
+          <h1>Своё имя внутри <span class="hero-domain" data-domain>yeavpn.localhost.cc</span></h1>
+          <p class="lead">
+            Займи свободный поддомен: укажи имя, контакт для связи и DNS-запись —
+            <b>A</b>, <b>AAAA</b>, <b>CNAME</b> или <b>TXT</b>. Заявка попадает в панель
+            администратора, где ей присваивается статус и настраивается запись.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#request">Занять поддомен</a>
+            <a class="btn btn-ghost" href="#how">Как это работает</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box"><b>4</b><span>типа DNS-записей</span></div>
+            <div class="stat-box"><b>1 мин</b><span>на заполнение заявки</span></div>
+            <div class="stat-box"><b>0 ₽</b><span>в рамках демо-зоны</span></div>
+          </div>
+        </div>
+
+        <div class="card form-card" id="request">
+          <h2>Заявка на поддомен</h2>
+          <p class="form-sub">Все поля обязательны, кроме комментария. Имя проверяется на занятость автоматически.</p>
+
+          <div class="form-msg" id="formMsg" role="alert"></div>
+
+          <form id="requestForm" novalidate autocomplete="off">
+            <div class="field-row">
+              <div class="field">
+                <label for="fName">Имя <span class="req">*</span></label>
+                <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="fContact">Телефон или контакт <span class="req">*</span></label>
+                <input type="text" id="fContact" name="contact" placeholder="+7 900 000-00-00 / @telegram" maxlength="100" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fSub">Желаемый поддомен <span class="req">*</span></label>
+              <div class="input-suffix">
+                <input type="text" id="fSub" name="subdomain" placeholder="my-project" maxlength="30" spellcheck="false" />
+                <span class="suffix">.yeavpn.localhost.cc</span>
+              </div>
+              <div class="hint" id="fSubHint">2–30 символов: латиница, цифры и дефис; не начинается и не заканчивается дефисом.</div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fType">Тип записи <span class="req">*</span></label>
+                <select id="fType" name="type">
+                  <option value="A">A — IPv4-адрес</option>
+                  <option value="AAAA">AAAA — IPv6-адрес</option>
+                  <option value="CNAME">CNAME — домен-цель</option>
+                  <option value="TXT">TXT — текст</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fValue">Значение <span class="req">*</span></label>
+                <input type="text" id="fValue" name="value" placeholder="185.12.34.56" maxlength="255" spellcheck="false" />
+              </div>
+            </div>
+            <div class="hint" id="fValueHint">Для A укажите IPv4, например 185.12.34.56.</div>
+
+            <div class="field">
+              <label for="fComment">Комментарий <small>(необязательно)</small></label>
+              <textarea id="fComment" name="comment" placeholder="Куда должен вести поддомен, для чего он нужен" maxlength="400"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Предпросмотр записи</label>
+              <div class="dns-preview" id="fPreview"><span class="muted">Заполните имя и значение — здесь появится DNS-запись.</span></div>
+            </div>
+
+            <button class="btn btn-block" type="submit" id="submitBtn">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mine">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Мои заявки</h2>
+          <p>Заявки, отправленные из этого браузера. Статус обновляет администратор в панели — здесь он появится после обновления страницы.</p>
+        </div>
+        <div class="req-list" id="myList"></div>
+        <div class="empty hidden" id="myEmpty">
+          <b>Пока пусто</b>
+          Отправьте первую заявку — она появится в этом списке.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как это работает</h2>
+          <p>Демо-витрина сервиса поддоменов. Ниже — реальный путь от заявки до работающей DNS-записи.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Заполните заявку</h3>
+            <p>Имя, контакт, желаемый поддомен, тип записи и её значение. Имя проверяется на занятость и служебные значения.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Администратор проверяет</h3>
+            <p>Заявка получает статус «В обработке», затем «Готово» или «Отклонено». Для связи используется указанный контакт.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Запись появляется в DNS</h3>
+            <p>В зоне <span class="mono">yeavpn.localhost.cc</span> создаётся запись вида <span class="mono">имя.yeavpn.localhost.cc</span>. Обновление занимает от минуты до нескольких часов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap-narrow">
+        <div class="card form-card">
+          <h2>Честно о статусе проекта</h2>
+          <p class="text-muted mb-0">
+            Это статичная витрина: заявки хранятся локально в браузере (<span class="mono">localStorage</span>),
+            поэтому их видит только это устройство и демо-админка. Автоматической выдачи поддоменов и общей
+            базы заявок здесь нет — для этого нужен бэкенд и доступ к DNS зоны
+            <span class="mono">yeavpn.localhost.cc</span>. Админ-пароль в демо тоже клиентский и не является
+            реальной защитой.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> SubHub · зона <span class="mono">yeavpn.localhost.cc</span></span>
+      <span><a href="#request">Оставить заявку</a> · <a href="admin.html">Админ-панель</a></span>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
