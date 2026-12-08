@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — SubHub</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c5cff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">S</span>
+        <span>SubHub</span>
+      </a>
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="index.html">← На сайт</a>
+        <a href="admin.html" class="is-active">Админ-панель</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Вход -->
+    <section class="login-wrap" id="loginView">
+      <div class="card login-card">
+        <h1>Вход в админ-панель</h1>
+        <p class="login-sub">Управление заявками на поддомены зоны <span class="mono">yeavpn.localhost.cc</span>.</p>
+
+        <div class="form-msg" id="loginError" role="alert"></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="loginUser">Логин</label>
+            <input type="text" id="loginUser" name="user" placeholder="admin" maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="loginPass">Пароль</label>
+            <input type="password" id="loginPass" name="pass" placeholder="••••••••" maxlength="80" />
+          </div>
+          <button class="btn btn-block" type="submit" id="loginBtn">Войти</button>
+        </form>
+
+        <div class="demo-creds">
+          Демо-доступ: <code>admin</code> / <code>subhub123</code>. Проверка происходит в браузере,
+          это не настоящая защита — реальный вход требует бэкенда.
+        </div>
+      </div>
+    </section>
+
+    <!-- Панель -->
+    <section class="section hidden" id="panelView">
+      <div class="wrap">
+        <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin-bottom:6px;">Заявки на поддомены</h2>
+            <p class="mb-0">Зона <span class="mono">yeavpn.localhost.cc</span> · демо-хранилище этого браузера</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">Выйти</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-mini"><b id="statTotal">0</b><span>Всего</span></div>
+          <div class="stat-mini new"><b id="statNew">0</b><span>Новые</span></div>
+          <div class="stat-mini processing"><b id="statProcessing">0</b><span>В обработке</span></div>
+          <div class="stat-mini done"><b id="statDone">0</b><span>Готово</span></div>
+          <div class="stat-mini rejected"><b id="statRejected">0</b><span>Отклонено</span></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <input class="search" type="search" id="adminSearch" placeholder="Поиск по имени, контакту, поддомену, значению…" />
+          <button class="btn btn-soft btn-sm" type="button" id="exportBtn">Экспорт JSON</button>
+          <label class="btn btn-ghost btn-sm" for="importFile" style="cursor:pointer;">Импорт JSON</label>
+          <input class="hidden" type="file" id="importFile" accept="application/json,.json" />
+          <button class="btn btn-danger btn-sm" type="button" id="clearBtn">Очистить всё</button>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="chip is-active" type="button" data-filter="">Все</button>
+          <button class="chip" type="button" data-filter="new">Новые</button>
+          <button class="chip" type="button" data-filter="processing">В обработке</button>
+          <button class="chip" type="button" data-filter="done">Готово</button>
+          <button class="chip" type="button" data-filter="rejected">Отклонено</button>
+        </div>
+
+        <div class="req-list" id="adminList"></div>
+        <div class="empty hidden" id="adminEmpty">
+          <b>Заявок нет</b>
+          Новые заявки с публичной страницы появятся здесь.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>SubHub · админ-панель (демо)</span>
+      <span><a href="index.html">Публичная страница</a></span>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
